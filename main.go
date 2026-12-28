@@ -1,28 +1,18 @@
 package main
 
-import (
-	"fmt"
-	"os"
-	"strings"
-)
+import "fmt"
 
 var topik = [3]string{"Perulangan", "Array", "Fungsi"}
 
 func bacaAngka(label string, min, max int) int {
 	for {
-		fmt.Print(label)
-		var teks string
-		if _, err := fmt.Scan(&teks); err != nil {
-			fmt.Println("\nInput berakhir, program dihentikan.")
-			os.Exit(1)
-		}
 		var n int
-		var sisa string
-		jumlah, _ := fmt.Sscanf(teks+" .", "%d %s", &n, &sisa)
-		if jumlah == 2 && sisa == "." && n >= min && n <= max {
+		fmt.Print(label)
+		_, err := fmt.Scan(&n)
+		if err == nil && n >= min && n <= max {
 			return n
 		}
-		fmt.Printf("Nilai harus bilangan bulat antara %d dan %d. Masukkan kembali.\n", min, max)
+		fmt.Printf("Nilai harus antara %d dan %d. Masukkan kembali.\n", min, max)
 	}
 }
 
@@ -39,7 +29,7 @@ func inputData(nim *[10]string, nilai *[10][3]int) int {
 }
 
 func jumlahNilai(nilai [3]int, indeks int) int {
-	if indeks == len(nilai) {
+	if indeks == 3 {
 		return 0
 	}
 	return nilai[indeks] + jumlahNilai(nilai, indeks+1)
@@ -54,25 +44,65 @@ func hitungStatus(nilai [3]int) (float64, string) {
 }
 
 func topikLatihan(nilai [3]int) string {
-	var daftar []string
+	hasil := ""
 	for j := 0; j < 3; j++ {
 		if nilai[j] < 55 {
-			daftar = append(daftar, topik[j])
+			if hasil != "" {
+				hasil += ", "
+			}
+			hasil += topik[j]
 		}
 	}
-	if len(daftar) == 0 {
+	if hasil == "" {
 		return "Tidak ada"
 	}
-	return strings.Join(daftar, ", ")
+	return hasil
+}
+
+func buatRekap(nim [10]string, nilai [10][3]int, n int) string {
+	lulus, tidakLulus := 0, 0
+	teks := "REKAP PER MAHASISWA\n"
+	teks += fmt.Sprintf("%-12s %-10s %-5s %-6s %-9s %-11s %s\n", "NIM", "Perulangan", "Array", "Fungsi", "Rata-rata", "Status", "Perlu latihan")
+	for i := 0; i < n; i++ {
+		rata, status := hitungStatus(nilai[i])
+		if status == "Lulus" {
+			lulus++
+		} else {
+			tidakLulus++
+		}
+		teks += fmt.Sprintf("%-12s %-10d %-5d %-6d %-9.2f %-11s %s\n", nim[i], nilai[i][0], nilai[i][1], nilai[i][2], rata, status, topikLatihan(nilai[i]))
+	}
+
+	teks += fmt.Sprintf("\nREKAP KELAS\nJumlah mahasiswa : %d\nLulus            : %d\nTidak Lulus      : %d\n", n, lulus, tidakLulus)
+
+	teks += "\nREKAP PER TOPIK\n"
+	teks += fmt.Sprintf("%-12s %-10s %-19s %s\n", "Topik", "Rata-rata", "Jumlah di bawah 55", "NIM di bawah 55")
+	for j := 0; j < 3; j++ {
+		total := 0
+		jumlah := 0
+		daftar := ""
+		for i := 0; i < n; i++ {
+			total += nilai[i][j]
+			if nilai[i][j] < 55 {
+				if daftar != "" {
+					daftar += ", "
+				}
+				daftar += nim[i]
+				jumlah++
+			}
+		}
+		if daftar == "" {
+			daftar = "-"
+		}
+		teks += fmt.Sprintf("%-12s %-10.2f %-19d %s\n", topik[j], float64(total)/float64(n), jumlah, daftar)
+	}
+	return teks
 }
 
 func main() {
 	var nim [10]string
 	var nilai [10][3]int
 	n := inputData(&nim, &nilai)
-
-	for i := 0; i < n; i++ {
-		rata, status := hitungStatus(nilai[i])
-		fmt.Printf("%s %.2f %s - %s\n", nim[i], rata, status, topikLatihan(nilai[i]))
-	}
+	teks := buatRekap(nim, nilai, n)
+	fmt.Print("\n" + teks)
 }
