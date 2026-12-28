@@ -1,0 +1,18 @@
+REKAP PER MAHASISWA
+NIM          Perulangan Array Fungsi Rata-rata Status      Perlu latihan
+001          85         50    85     73.33     Lulus       Array
+002          80         50    85     71.67     Lulus       Array
+003          65         50    90     68.33     Lulus       Array
+004          25         75    70     56.67     Lulus       Perulangan
+005          20         80    55     51.67     Tidak Lulus Perulangan
+
+REKAP KELAS
+Jumlah mahasiswa : 5
+Lulus            : 4
+Tidak Lulus      : 1
+
+REKAP PER TOPIK
+Topik        Rata-rata  Jumlah di bawah 55  NIM di bawah 55
+Perulangan   55.00      2                   004, 005
+Array        61.00      3                   001, 002, 003
+Fungsi       77.00      0                   -

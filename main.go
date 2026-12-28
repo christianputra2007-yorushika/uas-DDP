@@ -1,6 +1,9 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"os"
+)
 
 var topik = [3]string{"Perulangan", "Array", "Fungsi"}
 
@@ -99,10 +102,19 @@ func buatRekap(nim [10]string, nilai [10][3]int, n int) string {
 	return teks
 }
 
+func simpanRekap(teks string) {
+	if err := os.WriteFile("rekap.txt", []byte(teks), 0644); err != nil {
+		fmt.Println("Gagal menyimpan rekap.txt:", err)
+		return
+	}
+	fmt.Println("Rekap berhasil disimpan ke rekap.txt.")
+}
+
 func main() {
 	var nim [10]string
 	var nilai [10][3]int
 	n := inputData(&nim, &nilai)
 	teks := buatRekap(nim, nilai, n)
 	fmt.Print("\n" + teks)
+	simpanRekap(teks)
 }
