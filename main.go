@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"os"
+	"strings"
 )
 
 var topik = [3]string{"Perulangan", "Array", "Fungsi"}
@@ -37,12 +38,41 @@ func inputData(nim *[10]string, nilai *[10][3]int) int {
 	return n
 }
 
+func jumlahNilai(nilai [3]int, indeks int) int {
+	if indeks == len(nilai) {
+		return 0
+	}
+	return nilai[indeks] + jumlahNilai(nilai, indeks+1)
+}
+
+func hitungStatus(nilai [3]int) (float64, string) {
+	rata := float64(jumlahNilai(nilai, 0)) / 3.0
+	if rata >= 55 {
+		return rata, "Lulus"
+	}
+	return rata, "Tidak Lulus"
+}
+
+func topikLatihan(nilai [3]int) string {
+	var daftar []string
+	for j := 0; j < 3; j++ {
+		if nilai[j] < 55 {
+			daftar = append(daftar, topik[j])
+		}
+	}
+	if len(daftar) == 0 {
+		return "Tidak ada"
+	}
+	return strings.Join(daftar, ", ")
+}
+
 func main() {
 	var nim [10]string
 	var nilai [10][3]int
 	n := inputData(&nim, &nilai)
 
 	for i := 0; i < n; i++ {
-		fmt.Println(nim[i], nilai[i])
+		rata, status := hitungStatus(nilai[i])
+		fmt.Printf("%s %.2f %s - %s\n", nim[i], rata, status, topikLatihan(nilai[i]))
 	}
 }
